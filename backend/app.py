@@ -525,7 +525,7 @@ def stock_lookup():
     try:
         stock   = yf.Ticker(ticker)
         history = stock.history(period=period)
-
+        history = history.dropna(subset=["Close", "High", "Low"])
         if history.empty:
             return jsonify({"error": f"Ticker '{ticker}' not found."}), 404
 
