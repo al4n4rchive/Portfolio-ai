@@ -274,7 +274,8 @@ function Portfolio({ lang }) {
             }
 
         } catch (err) {
-            setError(t.serverError);
+            console.error("Analyze failed:", err);
+            setError(`${t.serverError} (${err.name}: ${err.message})`);
         }
 
         setLoading(false);
