@@ -74,8 +74,12 @@ def get_spy_return(start_date_str):
         if hist.empty:
             return None
 
-        spy_start = float(hist["Close"].iloc[0])
-        spy_end   = float(hist["Close"].iloc[-1])
+        closes = hist["Close"].dropna()   # skip blank prices
+        if closes.empty:
+            return None
+
+        spy_start = float(closes.iloc[0])
+        spy_end   = float(closes.iloc[-1])
         return round(((spy_end - spy_start) / spy_start) * 100, 2)
 
     except Exception as e:
