@@ -37,10 +37,25 @@ CORS(app, origins=[
 
 
 # Get current stock price using yfinance
+# Get current stock price: Finnhub first, yfinance as backup
 def get_stock_price(ticker):
+    if finnhub_key:
+        try:
+            response = requests.get(
+                "https://finnhub.io/api/v1/quote",
+                params={"symbol": ticker.strip().upper(), "token": finnhub_key},
+                timeout=10,
+            )
+            response.raise_for_status()
+            price = response.json().get("c")
+            if price:
+                return round(float(price), 2)
+        except Exception as e:
+            # Print only the error type so your key stays out of the logs
+            print("Finnhub Error:", type(e).__name__)
+
     try:
-        stock   = yf.Ticker(ticker)
-        history = stock.history(period="1d")
+        history = yf.Ticker(ticker).history(period="1d")
         if history.empty:
             return None
         return round(float(history["Close"].iloc[-1]), 2)
