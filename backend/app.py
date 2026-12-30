@@ -24,6 +24,7 @@ finnhub_key = os.getenv("FINNHUB_KEY")
 
 # Groq client
 groq_client = Groq(api_key=groq_key)
+GROQ_MODEL  = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 # Flask app
 app = Flask(__name__)
@@ -311,7 +312,7 @@ Keep the response beginner friendly and clear.
 
     try:
         chat = groq_client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model=GROQ_MODEL,
             messages=[{"role": "user", "content": prompt}]
         )
         analysis = chat.choices[0].message.content
@@ -361,7 +362,7 @@ def chat():
 
     try:
         chat_response = groq_client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model=GROQ_MODEL,
             messages=[
                 {"role": "system", "content": system_prompt},
                 *[{"role": m["role"], "content": m["content"]} for m in messages]
@@ -442,7 +443,7 @@ Provide: current trend, key levels to watch, 2-4 week outlook, risk level, begin
 
     try:
         chat_response = groq_client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model= GROQ_MODEL,
             messages=[{"role": "user", "content": prompt}]
         )
         prediction = chat_response.choices[0].message.content
